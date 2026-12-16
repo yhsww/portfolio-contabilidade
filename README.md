@@ -32,6 +32,7 @@ Site institucional de exemplo, feito para portfólio. Nome, contato, endereço e
 - **Next.js 16** (App Router) e **React 19**
 - **Tailwind CSS 4**, com tema próprio e modo escuro (botão de tema, lembra a escolha)
 - **lucide-react** (ícones) e **Montserrat** via `next/font`
+- **Zod** (validação) e **Resend** (e-mail)
 - Node.js 20+
 
 ## Arquitetura
@@ -52,7 +53,7 @@ public/            logos em SVG e fotos
 - **Modo escuro:** começa pelo tema do aparelho e tem botão para alternar (a escolha fica salva no navegador); as cores são variáveis em `global.css` e as logos têm versão clara e branca.
 - **Mobile primeiro:** classes sem prefixo valem no celular; `md:` acrescenta o desktop.
 - **SEO:** título e descrição por página, Open Graph, `sitemap.xml`, `robots.txt` e dados estruturados (`AccountingService`). No deploy, defina `NEXT_PUBLIC_SITE_URL` com o endereço do site.
-- **Sem backend:** o formulário monta a mensagem e abre o WhatsApp.
+- **Formulário com backend:** `POST /api/contato` valida com Zod, barra spam (honeypot e limite por IP) e envia por e-mail com Resend. Se o envio falhar, oferece o WhatsApp.
 
 ## Como rodar
 
@@ -62,6 +63,5 @@ npm run dev      # http://localhost:3000
 npm run build
 ```
 
-## Próximos passos
+Para o envio de e-mail, copie `.env.example` para `.env.local` e preencha `RESEND_API_KEY` e `CONTATO_DESTINO`. Sem isso, o formulário avisa que o envio não está configurado.
 
-- Envio do formulário por e-mail
