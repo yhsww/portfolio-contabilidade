@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Cada "--color-NOME" aqui vira as classes bg-NOME, text-NOME e border-NOME */
+@theme {
+  --color-marca: #00357a;
+  --color-marca-escura: #00214f;
+  --color-destaque: #947f57;
+  --color-texto: #1c2733;
+  --color-fundo-suave: #f4f7fa;
+  --font-sans: var(--fonte-marca), system-ui, sans-serif; /* a Montserrat vem do layout.js */
+}
