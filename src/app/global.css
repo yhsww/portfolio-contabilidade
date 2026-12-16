@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
-/* Cores em variáveis: o claro é o padrão e o escuro troca os valores
-   quando o aparelho está no modo escuro. */
+/* Faz o dark: do Tailwind obedecer à classe "dark" no <html> (botão de tema),
+   em vez de seguir só o aparelho. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Cores em variáveis: o claro é o padrão e a classe "dark" troca os valores. */
 :root {
   --c-marca: #00357a;
   --c-destaque: #947f57;
@@ -12,16 +15,15 @@
   --c-rodape: #00214f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --c-marca: #f1ede4;
-    --c-destaque: #c9ae7c;
-    --c-texto: #f4f1ea;
-    --c-fundo: #0b1529;
-    --c-fundo-suave: #0f1b35;
-    --c-cartao: #15233f;
-    --c-rodape: #070e1d;
-  }
+:root.dark {
+  color-scheme: dark; /* barras de rolagem e campos também escurecem */
+  --c-marca: #f1ede4;
+  --c-destaque: #c9ae7c;
+  --c-texto: #f4f1ea;
+  --c-fundo: #0b1529;
+  --c-fundo-suave: #0f1b35;
+  --c-cartao: #15233f;
+  --c-rodape: #070e1d;
 }
 
 /* Cada "--color-NOME" aqui vira as classes bg-NOME, text-NOME e border-NOME.

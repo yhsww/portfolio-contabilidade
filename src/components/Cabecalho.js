@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { site } from "../config/site";
+import BotaoTema from "./BotaoTema";
 
 export default function Cabecalho() {
     const caminhoAtual = usePathname(); // a página em que estamos, tipo "/sobre"
@@ -55,16 +56,19 @@ export default function Cabecalho() {
                     })}
                 </nav>
 
-                {/* botão hambúrguer: só aparece no celular (md:hidden) */}
-                <button
-                    type="button"
-                    onClick={() => setAberto(!aberto)}
-                    aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-                    aria-expanded={aberto}
-                    className="text-marca md:hidden"
-                >
-                    {aberto ? <X className="size-7" /> : <Menu className="size-7" />}
-                </button>
+                {/* à direita: botão de tema (sempre) e hambúrguer (só no celular, md:hidden) */}
+                <div className="flex items-center gap-4">
+                    <BotaoTema />
+                    <button
+                        type="button"
+                        onClick={() => setAberto(!aberto)}
+                        aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+                        aria-expanded={aberto}
+                        className="text-marca md:hidden"
+                    >
+                        {aberto ? <X className="size-7" /> : <Menu className="size-7" />}
+                    </button>
+                </div>
             </div>
 
             {/* menu do celular: só renderiza quando aberto; clicar num link fecha */}

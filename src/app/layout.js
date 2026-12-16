@@ -4,6 +4,9 @@ import { Montserrat } from "next/font/google";
 import { site } from "../config/site";
 import Rodape from "../components/Rodape";
 
+// Roda antes da página aparecer: aplica o tema salvo (ou o do aparelho) e evita o "piscar" de claro para escuro
+const scriptTema = `try{var t=localStorage.getItem("tema");if(t==="escuro"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+
 const montserrat = Montserrat({subsets:["latin"], variable:"--fonte-marca"});
 
 // SEO = ajudar o Google (e as prévias de link) a entender o site.
@@ -43,8 +46,9 @@ const dadosEstruturados = {
 
 export default function RootLayout({children}) { //define a base do site, onde o conteúdo é exibido
     return( //componente q o react redesenha; formatação padrão em português para os textos; o body é o conteúdo que será exibido dentro da página
-        <html lang="pt-BR" className={montserrat.variable}> 
+        <html lang="pt-BR" className={montserrat.variable} suppressHydrationWarning> {/* suppressHydrationWarning: o script acima muda a classe antes do React carregar */}
         <body>
+            <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
             {/* o replace evita que um "<" dentro dos dados feche a tag por engano */}
             <script
                 type="application/ld+json"
