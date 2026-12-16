@@ -22,7 +22,7 @@ export default function Sobre() {
                 <div className="flex flex-1 flex-col items-start gap-6">
                     <h1 className="text-3xl font-medium text-marca md:text-5xl">Sobre nós</h1>
                     <p className="text-texto/70">
-                        A {site.nome} nasceu para tornar a contabilidade simples e próxima de quem
+                        Nascemos para tornar a contabilidade simples e próxima de quem
                         empreende. Atuamos com ética, clareza e responsabilidade, para que você tenha
                         segurança nas decisões do seu negócio.
                     </p>
