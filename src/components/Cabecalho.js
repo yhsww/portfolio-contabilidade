@@ -12,16 +12,24 @@ export default function Cabecalho() {
     const [aberto, setAberto] = useState(false); // menu do celular aberto ou fechado
 
     return (
-        <header className="border-b border-marca/15 bg-white">
+        <header className="border-b border-marca/15 bg-fundo">
             {/* centraliza o conteúdo e limita a largura. O md: vale só a partir de 768px */}
             <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-6">
                 <Link href="/" onClick={() => setAberto(false)}>
+                    {/* duas logos: a clara some no modo escuro e a branca só aparece nele */}
                     <Image
                         src="/logo-monograma-uniforme.svg"
                         alt={site.nome}
                         width={64}
                         height={48}
-                        className="h-10 w-auto md:h-12"
+                        className="h-10 w-auto md:h-12 dark:hidden"
+                    />
+                    <Image
+                        src="/logo-monograma-uniforme-escuro.svg"
+                        alt={site.nome}
+                        width={64}
+                        height={48}
+                        className="hidden h-10 w-auto md:h-12 dark:block"
                     />
                 </Link>
 

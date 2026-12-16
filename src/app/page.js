@@ -22,13 +22,22 @@ export default function Inicio() {
                     </div>
                 </div>
                 <div className="flex flex-1 justify-center">
+                    {/* logo clara e logo branca: o dark: escolhe qual aparece */}
                     <Image
                         src="/logo-vertical-uniforme.svg"
                         alt={site.nome}
                         width={360}
                         height={243}
                         priority
-                        className="h-auto w-full max-w-70 md:max-w-105"
+                        className="h-auto w-full max-w-70 md:max-w-105 dark:hidden"
+                    />
+                    <Image
+                        src="/logo-vertical-uniforme-escuro.svg"
+                        alt={site.nome}
+                        width={360}
+                        height={243}
+                        priority
+                        className="hidden h-auto w-full max-w-70 md:max-w-105 dark:block"
                     />
                 </div>
             </section>

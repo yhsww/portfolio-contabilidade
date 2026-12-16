@@ -4,7 +4,7 @@ import { site } from "../config/site";
 
 export default function Rodape() {
     return (
-        <footer className="mt-16 border-t border-destaque bg-marca-escura text-white">
+        <footer className="mt-16 border-t border-destaque bg-rodape text-white">
             {/* no celular as colunas ficam empilhadas; no desktop, lado a lado e com a mesma largura (flex-1) */}
             <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 md:flex-row md:px-6">
                 <div className="flex flex-1 flex-col gap-5">

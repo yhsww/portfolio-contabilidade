@@ -28,7 +28,7 @@ Site institucional de exemplo, feito para portfólio. Nome, contato, endereço e
 ## Stack
 
 - **Next.js 16** (App Router) e **React 19**
-- **Tailwind CSS 4**, com tema próprio
+- **Tailwind CSS 4**, com tema próprio e modo escuro automático
 - **lucide-react** (ícones) e **Montserrat** via `next/font`
 - Node.js 20+
 
@@ -47,6 +47,7 @@ public/            logos em SVG e fotos
 
 - **Dados em um só lugar:** trocar o escritório é editar `site.js`, as logos e as fotos.
 - **Cores em tokens:** `@theme` em `global.css` gera classes como `bg-marca` e `text-destaque`.
+- **Modo escuro:** segue o aparelho; as cores são variáveis em `global.css` e as logos têm versão clara e branca.
 - **Mobile primeiro:** classes sem prefixo valem no celular; `md:` acrescenta o desktop.
 - **Sem backend:** o formulário monta a mensagem e abre o WhatsApp.
 
@@ -60,5 +61,4 @@ npm run build
 
 ## Próximos passos
 
-- Modo escuro
 - Envio do formulário por e-mail

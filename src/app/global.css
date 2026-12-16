@@ -1,11 +1,43 @@
 @import "tailwindcss";
 
-/* Cada "--color-NOME" aqui vira as classes bg-NOME, text-NOME e border-NOME */
-@theme {
-  --color-marca: #00357a;
-  --color-marca-escura: #00214f;
-  --color-destaque: #947f57;
-  --color-texto: #1c2733;
-  --color-fundo-suave: #f4f7fa;
+/* Cores em variáveis: o claro é o padrão e o escuro troca os valores
+   quando o aparelho está no modo escuro. */
+:root {
+  --c-marca: #00357a;
+  --c-destaque: #947f57;
+  --c-texto: #1c2733;
+  --c-fundo: #ffffff;
+  --c-fundo-suave: #f4f7fa;
+  --c-cartao: #ffffff;
+  --c-rodape: #00214f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-marca: #f1ede4;
+    --c-destaque: #c9ae7c;
+    --c-texto: #f4f1ea;
+    --c-fundo: #0b1529;
+    --c-fundo-suave: #0f1b35;
+    --c-cartao: #15233f;
+    --c-rodape: #070e1d;
+  }
+}
+
+/* Cada "--color-NOME" aqui vira as classes bg-NOME, text-NOME e border-NOME.
+   O "inline" faz o Tailwind usar as variáveis acima, então o dark: automático. */
+@theme inline {
+  --color-marca: var(--c-marca);
+  --color-destaque: var(--c-destaque);
+  --color-texto: var(--c-texto);
+  --color-fundo: var(--c-fundo);
+  --color-fundo-suave: var(--c-fundo-suave);
+  --color-cartao: var(--c-cartao);
+  --color-rodape: var(--c-rodape);
   --font-sans: var(--fonte-marca), system-ui, sans-serif; /* a Montserrat vem do layout.js */
+}
+
+body {
+  background: var(--c-fundo);
+  color: var(--c-texto);
 }
