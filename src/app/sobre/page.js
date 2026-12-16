@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ShieldCheck, Eye, Handshake } from "lucide-react";
-import { site } from "../../config/site";
 import Cartao from "../../components/Cartao";
 import Secao from "../../components/Secao";
 
@@ -33,7 +32,7 @@ export default function Sobre() {
                 <div className="flex-1">
                     <Image
                         src="/img/escritorio.jpg"
-                        alt={`Escritório da ${site.nome}`}
+                        alt="Sala de reuniões do escritório"
                         width={1200}
                         height={900}
                         className="h-64 w-full rounded-sm object-cover md:h-96"
