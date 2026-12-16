@@ -49,6 +49,7 @@ public/            logos em SVG e fotos
 - **Cores em tokens:** `@theme` em `global.css` gera classes como `bg-marca` e `text-destaque`.
 - **Modo escuro:** segue o aparelho; as cores são variáveis em `global.css` e as logos têm versão clara e branca.
 - **Mobile primeiro:** classes sem prefixo valem no celular; `md:` acrescenta o desktop.
+- **SEO:** título e descrição por página, Open Graph, `sitemap.xml`, `robots.txt` e dados estruturados (`AccountingService`). No deploy, defina `NEXT_PUBLIC_SITE_URL` com o endereço do site.
 - **Sem backend:** o formulário monta a mensagem e abre o WhatsApp.
 
 ## Como rodar

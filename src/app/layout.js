@@ -6,15 +6,50 @@ import Rodape from "../components/Rodape";
 
 const montserrat = Montserrat({subsets:["latin"], variable:"--fonte-marca"});
 
-export const metadata = { //define o cabeçalho do site
-    title: site.nome,
+// SEO = ajudar o Google (e as prévias de link) a entender o site.
+// O que fica aqui vale para TODAS as páginas, a menos que a página mude.
+export const metadata = {
+    metadataBase: new URL(site.url), // endereço do site; o Next usa para montar links completos (a imagem da prévia, por exemplo)
+    // title é o texto azul que aparece no Google e na aba do navegador.
+    // default: título da página inicial. template: nas outras, o %s vira o título da página
+    title: { default: site.nome, template: `%s | ${site.nome}` },
+    description: site.descricao, // o resumo que aparece embaixo do título no Google
+    // canonical: diz ao Google qual é a URL "oficial" de cada página (evita contar a mesma página duas vezes)
+    alternates: { canonical: "./" },
+    // Open Graph: controla a prévia (imagem, título, texto) quando alguém cola o link no WhatsApp, LinkedIn etc.
+    // A imagem vem sozinha do arquivo opengraph-image.png, que está na pasta app
+    openGraph: {
+        siteName: site.nome,
+        title: site.nome,
+        description: site.descricao,
+        type: "website",
+        locale: "pt_BR",
+    },
+};
+
+// Dados estruturados (JSON-LD): um "cartão de visita" em formato que o Google lê direto.
+// Com ele o Google sabe que isto é um escritório de contabilidade, com este telefone e endereço.
+// Os valores vêm do site.js, então mudar lá já atualiza aqui.
+const dadosEstruturados = {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    name: site.nome,
     description: site.descricao,
+    url: site.url,
+    telephone: site.contato.telefone,
+    email: site.contato.email,
+    address: { "@type": "PostalAddress", streetAddress: site.contato.endereco, addressCountry: "BR" },
 };
 
 export default function RootLayout({children}) { //define a base do site, onde o conteúdo é exibido
     return( //componente q o react redesenha; formatação padrão em português para os textos; o body é o conteúdo que será exibido dentro da página
         <html lang="pt-BR" className={montserrat.variable}> 
         <body>
+            {/* o replace evita que um "<" dentro dos dados feche a tag por engano */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }}
+            />
             <Cabecalho/> 
                 {children}
             <Rodape/>

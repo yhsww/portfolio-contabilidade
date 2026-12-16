@@ -3,8 +3,11 @@ import Cartao from "../../components/Cartao";
 import Secao from "../../components/Secao";
 import { site } from "../../config/site";
 
-// o que aparece na aba do navegador
-export const metadata = { title: "Serviços" };
+// SEO desta página: title vira "Serviços | nome do site" e description é o resumo no Google
+export const metadata = {
+    title: "Serviços",
+    description: "Contabilidade empresarial, abertura de empresa, impostos, departamento pessoal, planejamento tributário e consultoria.",
+};
 
 // Rota "/servicos"
 export default function Servicos() {

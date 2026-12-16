@@ -1,6 +1,10 @@
 import { site } from "../../config/site";
 
-export const metadata = { title: "Política de Privacidade" };
+// SEO desta página: title vira "Política de Privacidade | nome do site" e description é o resumo no Google
+export const metadata = {
+    title: "Política de Privacidade",
+    description: "Como coletamos, usamos e protegemos os seus dados, conforme a LGPD.",
+};
 
 // para mudar o texto da política, é só editar aqui
 const blocos = [

@@ -2,7 +2,11 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import FormularioContato from "../../components/FormularioContato";
 import { site } from "../../config/site";
 
-export const metadata = { title: "Contato" };
+// SEO desta página: title vira "Contato | nome do site" e description é o resumo no Google
+export const metadata = {
+    title: "Contato",
+    description: "Fale com a nossa equipe por telefone, e-mail ou WhatsApp e receba atendimento.",
+};
 
 // Rota "/contato". Só o formulário roda no navegador, o resto é feito no servidor.
 export default function Contato() {

@@ -3,7 +3,11 @@ import { ShieldCheck, Eye, Handshake } from "lucide-react";
 import Cartao from "../../components/Cartao";
 import Secao from "../../components/Secao";
 
-export const metadata = { title: "Sobre nós" };
+// SEO desta página: title vira "Sobre nós | nome do site" e description é o resumo no Google
+export const metadata = {
+    title: "Sobre nós",
+    description: "Conheça o escritório: atendimento próximo, ética, clareza e responsabilidade nas decisões do seu negócio.",
+};
 
 // deixo os textos aqui em cima para ficar fácil de editar; o "icone" guarda o ícone em si
 const valores = [

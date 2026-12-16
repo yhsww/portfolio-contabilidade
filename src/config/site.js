@@ -6,6 +6,11 @@ export const site = {
     slogan: "Contabilidade e confiança em um só lugar.",
     descricao: "Cuidamos das suas finanças para você focar no que realmente importa.",
 
+    // Endereço do site na internet. Em desenvolvimento fica localhost.
+    // Quando publicar, crie a variável NEXT_PUBLIC_SITE_URL (ex.: https://meusite.com.br)
+    // para o sitemap, o canonical e a imagem de prévia apontarem para o lugar certo.
+    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+
     contato: {
         email: "escritorio@gmail.com",
         telefone: "(85) 99999-9999",
