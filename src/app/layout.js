@@ -54,8 +54,16 @@ export default function RootLayout({children}) { //define a base do site, onde o
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }}
             />
+            {/* link para quem navega pelo teclado pular o menu; só aparece quando recebe o foco (Tab) */}
+            <a
+                href="#conteudo"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-marca focus:px-4 focus:py-2 focus:text-fundo"
+            >
+                Pular para o conteúdo
+            </a>
             <Cabecalho/> 
-                {children}
+            {/* main marca a área principal da página para leitores de tela; o id é o destino do link acima */}
+            <main id="conteudo">{children}</main>
             <Rodape/>
         </body> 
         </html>

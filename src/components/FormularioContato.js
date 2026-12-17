@@ -4,7 +4,7 @@ import Link from "next/link";
 import { site } from "../config/site";
 
 // as classes dos campos são iguais, então guardo numa variável
-const campo = "h-11 w-full rounded-sm border border-marca/20 bg-fundo px-3 outline-none focus:border-marca disabled:opacity-60";
+const campo = "h-11 w-full rounded-sm border border-marca/20 bg-fundo px-3 focus:border-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:opacity-60"; // o contorno no foco ajuda quem usa o teclado
 
 export default function FormularioContato() {
     // em que ponto o formulário está: "parado", "enviando", "ok" ou "erro"

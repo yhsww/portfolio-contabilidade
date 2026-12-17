@@ -13,7 +13,7 @@ Site institucional de exemplo, feito para portfólio. Nome, contato, endereço e
 | Início | `/` |
 | Serviços | `/servicos` |
 | Sobre | `/sobre` |
-| Contato (formulário abre o WhatsApp) | `/contato` |
+| Contato (formulário envia por e-mail) | `/contato` |
 | Privacidade (LGPD) | `/privacidade` |
 
 <details>
@@ -22,6 +22,10 @@ Site institucional de exemplo, feito para portfólio. Nome, contato, endereço e
 ![Serviços](docs/screenshots/servicos.jpg)
 ![Sobre](docs/screenshots/sobre.jpg)
 ![Contato](docs/screenshots/contato.jpg)
+
+**Modo escuro** (botão no cabeçalho):
+
+![Início no modo escuro](docs/screenshots/inicio-escuro.jpg)
 
 <img src="docs/screenshots/inicio-mobile.jpg" alt="Início no celular" width="320">
 
@@ -51,6 +55,7 @@ public/            logos em SVG e fotos
 - **Dados em um só lugar:** trocar o escritório é editar `site.js`, as logos e as fotos.
 - **Cores em tokens:** `@theme` em `global.css` gera classes como `bg-marca` e `text-destaque`.
 - **Modo escuro:** começa pelo tema do aparelho e tem botão para alternar (a escolha fica salva no navegador); as cores são variáveis em `global.css` e as logos têm versão clara e branca.
+- **Acessibilidade:** link "pular para o conteúdo", `<main>`, contorno de foco nos campos, contraste conferido (WCAG AA) nos dois temas e `alt` nas imagens.
 - **Mobile primeiro:** classes sem prefixo valem no celular; `md:` acrescenta o desktop.
 - **SEO:** título e descrição por página, Open Graph, `sitemap.xml`, `robots.txt` e dados estruturados (`AccountingService`). No deploy, defina `NEXT_PUBLIC_SITE_URL` com o endereço do site.
 - **Formulário com backend:** `POST /api/contato` valida com Zod, barra spam (honeypot e limite por IP) e envia por e-mail com MailerSend. Se o envio falhar, oferece o WhatsApp.
